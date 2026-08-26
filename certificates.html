@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | AtharavRaj V Salokhe</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+/* ===== CSS RESET & ROOT TOKENS ===== */
+:root {
+    --hdr-bg-primary:   #050A14;
+    --hdr-bg-secondary: #0C1525;
+    --hdr-bg-card:      rgba(255,255,255,0.04);
+    --hdr-accent-1:     #6C63FF;
+    --hdr-accent-2:     #00D4FF;
+    --hdr-accent-grad:  linear-gradient(135deg, #6C63FF 0%, #00D4FF 100%);
+    --hdr-text-primary: #F0F4FF;
+    --hdr-text-muted:   #8899AA;
+    --hdr-border:       rgba(255,255,255,0.08);
+    --hdr-glass:        rgba(5, 10, 20, 0.92);
+    --hdr-font-display: 'Space Grotesk', sans-serif;
+    --hdr-font-body:    'Inter', sans-serif;
+    --hdr-radius-sm:    8px;
+    --hdr-radius-md:    16px;
+    --hdr-radius-lg:    24px;
+    --hdr-ease:         cubic-bezier(0.4, 0, 0.2, 1);
+    --hdr-nav-h:        72px;
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--hdr-bg-primary);
+    color: var(--hdr-text-primary);
+    font-family: var(--hdr-font-body);
+    line-height: 1.65;
+    overflow-x: hidden;
+    padding-top: var(--hdr-nav-h);
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(108,99,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(108,99,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body > * { position: relative; z-index: 1; }
+
+/* ===== HEADER (hard-coded values + !important so NO page can ever override) ===== */
+#site-header {
+    position: fixed !important;
+    top: 0 !important; left: 0 !important;
+    width: 100% !important;
+    height: 72px !important;
+    z-index: 9999 !important;
+    background: rgba(5, 10, 20, 0.92) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+    border-top: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    transition: background 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+#site-header.scrolled {
+    background: rgba(5, 10, 20, 0.98) !important;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.5) !important;
+}
+
+#site-header .nav-container {
+    width: 90% !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    height: 72px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    padding: 0 !important;
+}
+
+/* ---- Logo ---- */
+#site-header .nav-logo {
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    color: #F0F4FF !important;
+    letter-spacing: -0.5px !important;
+    white-space: nowrap !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#site-header .nav-logo .logo-dot {
+    display: inline-block !important;
+    width: 8px !important; height: 8px !important;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, #6C63FF 0%, #00D4FF 100%) !important;
+    position: relative !important;
+    flex-shrink: 0 !important;
+}
+
+#site-header .nav-logo .logo-dot::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6C63FF 0%, #00D4FF 100%);
+    opacity: 0.35;
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { transform: scale(1); opacity: 0.35; }
+    50%       { transform: scale(1.8); opacity: 0; }
+}
+
+/* ---- Nav Links (desktop) ---- */
+#site-header .nav-links {
+    display: flex !important;
+    align-items: center !important;
+    list-style: none !important;
+    gap: 2px !important;
+    flex: 1 !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#site-header .nav-links li.mobile-only {
+    display: none; /* HIDDEN on desktop always */
+}
+
+#site-header .nav-links a {
+    text-decoration: none !important;
+    color: #8899AA !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    padding: 7px 12px !important;
+    border-radius: 8px !important;
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    position: relative !important;
+    letter-spacing: 0.2px !important;
+    white-space: nowrap !important;
+    font-family: 'Inter', sans-serif !important;
+    margin: 0 !important;
+}
+
+#site-header .nav-links a:hover {
+    color: #F0F4FF !important;
+    background: rgba(108, 99, 255, 0.1) !important;
+}
+
+#site-header .nav-links a.active {
+    color: #fff !important;
+    background: rgba(108, 99, 255, 0.15) !important;
+}
+
+#site-header .nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 50%;
+    transform: translateX(-50%);
+    width: 20px; height: 2px;
+    background: linear-gradient(135deg, #6C63FF 0%, #00D4FF 100%);
+    border-radius: 2px;
+}
+
+/* ---- Right side (desktop buttons + hamburger) ---- */
+#site-header .nav-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-shrink: 0 !important;
+}
+
+/* Message Me - outline */
+#site-header .message-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    text-decoration: none !important;
+    background: transparent !important;
+    color: #00D4FF !important;
+    padding: 8px 17px !important;
+    border-radius: 50px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px !important;
+    white-space: nowrap !important;
+    border: 1.5px solid rgba(0, 212, 255, 0.4) !important;
+    font-family: 'Inter', sans-serif !important;
+    margin: 0 !important;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+#site-header .message-btn:hover {
+    transform: translateY(-2px) !important;
+    background: rgba(0, 212, 255, 0.08) !important;
+    border-color: #00D4FF !important;
+    box-shadow: 0 6px 24px rgba(0, 212, 255, 0.2) !important;
+}
+
+#site-header .message-btn i { font-size: 11px !important; }
+
+/* Download CV - filled */
+#site-header .resume-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    text-decoration: none !important;
+    background: linear-gradient(135deg, #6C63FF 0%, #00D4FF 100%) !important;
+    color: #fff !important;
+    padding: 9px 20px !important;
+    border-radius: 50px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px !important;
+    white-space: nowrap !important;
+    box-shadow: 0 4px 20px rgba(108, 99, 255, 0.35) !important;
+    font-family: 'Inter', sans-serif !important;
+    margin: 0 !important;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1), filter 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+#site-header .resume-btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 30px rgba(108, 99, 255, 0.55) !important;
+    filter: brightness(1.1) !important;
+}
+
+#site-header .resume-btn i { font-size: 11px !important; }
+
+/* ---- Hamburger ---- */
+#site-header .menu-btn {
+    display: none;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    cursor: pointer !important;
+    padding: 8px !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    transition: background 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    margin: 0 !important;
+}
+
+#site-header .menu-btn:hover { background: rgba(255,255,255,0.06) !important; }
+
+#site-header .menu-btn span {
+    display: block !important;
+    width: 22px !important; height: 2px !important;
+    background: #F0F4FF !important;
+    border-radius: 2px !important;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transform-origin: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#site-header .menu-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg) !important; }
+#site-header .menu-btn.open span:nth-child(2) { opacity: 0 !important; transform: scaleX(0) !important; }
+#site-header .menu-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg) !important; }
+
+/* ===== MOBILE ===== */
+@media (max-width: 900px) {
+    #site-header .menu-btn { display: flex !important; }
+
+    /* Hide desktop buttons */
+    #site-header .nav-right .message-btn,
+    #site-header .nav-right .resume-btn { display: none !important; }
+
+    /* Slide-in drawer */
+    #site-header .nav-links {
+        position: fixed !important;
+        top: 72px !important;
+        right: -100% !important;
+        width: 280px !important;
+        height: calc(100dvh - 72px) !important;
+        background: #0C1525 !important;
+        border-left: 1px solid rgba(255,255,255,0.08) !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+        padding: 24px 20px 40px !important;
+        gap: 4px !important;
+        overflow-y: auto !important;
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+
+    #site-header .nav-links.open { right: 0 !important; }
+
+    #site-header .nav-links li { width: 100% !important; }
+
+    #site-header .nav-links a {
+        width: 100% !important;
+        display: block !important;
+        padding: 12px 16px !important;
+        font-size: 15px !important;
+    }
+
+    /* Show mobile-only buttons inside drawer */
+    #site-header .nav-links li.mobile-only {
+        display: block !important;
+        margin-top: 8px !important;
+    }
+
+    #site-header .mobile-msg-btn {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        width: 100% !important;
+        padding: 11px 20px !important;
+        border-radius: 50px !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        text-decoration: none !important;
+        background: transparent !important;
+        color: #00D4FF !important;
+        border: 1.5px solid rgba(0, 212, 255, 0.45) !important;
+        font-family: 'Inter', sans-serif !important;
+    }
+
+    #site-header .mobile-cv-btn {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        width: 100% !important;
+        padding: 11px 20px !important;
+        border-radius: 50px !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        text-decoration: none !important;
+        background: linear-gradient(135deg, #6C63FF 0%, #00D4FF 100%) !important;
+        color: #fff !important;
+        box-shadow: 0 4px 20px rgba(108, 99, 255, 0.35) !important;
+        font-family: 'Inter', sans-serif !important;
+    }
+}
+
+/* ===== GLOBAL SHARED STYLES ===== */
+
+section { padding: 90px 0; }
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--hdr-accent-1);
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-family: var(--hdr-font-display);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700;
+    color: var(--hdr-text-primary);
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+}
+
+.section-title span {
+    background: var(--hdr-accent-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.section-center { text-align: center; }
+.section-center .section-title { margin-bottom: 12px; }
+
+.section-divider {
+    width: 48px;
+    height: 3px;
+    background: var(--hdr-accent-grad);
+    border-radius: 3px;
+    margin: 0 auto 50px;
+}
+
+.card {
+    background: var(--hdr-bg-card);
+    border: 1px solid var(--hdr-border);
+    border-radius: var(--hdr-radius-md);
+    padding: 28px;
+    transition: transform 0.3s var(--hdr-ease), border-color 0.3s var(--hdr-ease), box-shadow 0.3s var(--hdr-ease);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--hdr-accent-grad);
+    opacity: 0;
+    transition: opacity 0.3s var(--hdr-ease);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(108, 99, 255, 0.3);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 0 1px rgba(108,99,255,0.15);
+}
+
+.card:hover::before { opacity: 0.04; }
+.card > * { position: relative; z-index: 1; }
+
+.card .icon-wrap {
+    width: 52px; height: 52px;
+    border-radius: var(--hdr-radius-sm);
+    background: rgba(108, 99, 255, 0.12);
+    border: 1px solid rgba(108, 99, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    font-size: 1.3rem;
+    color: var(--hdr-accent-1);
+    transition: background 0.3s var(--hdr-ease), box-shadow 0.3s var(--hdr-ease);
+}
+
+.card:hover .icon-wrap {
+    background: rgba(108, 99, 255, 0.2);
+    box-shadow: 0 0 20px rgba(108, 99, 255, 0.3);
+}
+
+.card h3 {
+    font-family: var(--hdr-font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--hdr-text-primary);
+}
+
+.card p {
+    color: var(--hdr-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.grid-auto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.grad-text {
+    background: var(--hdr-accent-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(108, 99, 255, 0.1);
+    border: 1px solid rgba(108, 99, 255, 0.2);
+    color: var(--hdr-accent-2);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 50px;
+    letter-spacing: 0.3px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===== FIXED HEADER ===== -->
+<header id="site-header">
+    <div class="nav-container">
+
+        <!-- Logo -->
+        <a href="index.html" class="nav-logo">
+            Atharavraj<span class="logo-dot"></span>
+        </a>
+
+        <!-- Nav Links -->
+        <ul class="nav-links" id="navMenu">
+            <li><a href="index.html"    class="">Home</a></li>
+            <li><a href="about.html"    class="">About</a></li>
+            <li><a href="skills.html"   class="">Skills</a></li>
+            <li><a href="projects.html" class="">Projects</a></li>
+            <li><a href="certificates.html" class="active">Certificates</a></li>
+            <li><a href="resume.html"   class="">Resume</a></li>
+            <li><a href="contact.html"  class="">Contact</a></li>
+
+            <!-- MOBILE ONLY — hidden on desktop via li.mobile-only { display:none } -->
+            <li class="mobile-only">
+                <a href="contact.html" class="mobile-msg-btn">
+                    <i class="fas fa-paper-plane"></i> Message Me
+                </a>
+            </li>
+            <li class="mobile-only">
+                <a href="assets/resume/resume.pdf" target="_blank" class="mobile-cv-btn">
+                    <i class="fas fa-download"></i> Download CV
+                </a>
+            </li>
+        </ul>
+
+        <!-- Desktop Right: Message Me + Download CV + Hamburger -->
+        <div class="nav-right">
+            <a href="contact.html" class="message-btn">
+                <i class="fas fa-paper-plane"></i> Message Me
+            </a>
+            <a href="assets/resume/resume.pdf" target="_blank" class="resume-btn">
+                <i class="fas fa-download"></i> Download CV
+            </a>
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+    </div>
+</header>
+<!-- ===== END HEADER ===== -->
+
+<script>
+(function () {
+    const header  = document.getElementById('site-header');
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+
+    window.addEventListener('scroll', function () {
+        header.classList.toggle('scrolled', window.scrollY > 30);
+    }, { passive: true });
+
+    menuBtn.addEventListener('click', function () {
+        const isOpen = navMenu.classList.toggle('open');
+        menuBtn.classList.toggle('open', isOpen);
+        menuBtn.setAttribute('aria-expanded', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    navMenu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+            navMenu.classList.remove('open');
+            menuBtn.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+        });
+    });
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* ── Reset & Base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .certificates-page {
+    background: #0A0F1E;
+    min-height: 100vh;
+    padding: 80px 0 120px;
+    font-family: 'Inter', sans-serif;
+    color: #F0F4FF;
+  }
+
+  .certificates-page .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ── Section Header ── */
+  .certificates-page .section-title {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .certificates-page .section-title .eyebrow {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #3B82F6;
+    margin-bottom: 16px;
+  }
+
+  .certificates-page .section-title h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(34px, 5vw, 54px);
+    font-weight: 700;
+    color: #F0F4FF;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  .certificates-page .section-title h1 span {
+    color: #3B82F6;
+  }
+
+  .certificates-page .section-title p {
+    font-size: 17px;
+    font-weight: 300;
+    color: #8A9BC0;
+    max-width: 440px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ── Grid ── */
+  .certificates-page .certificate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+  }
+
+  /* ── Card ── */
+  .certificates-page .certificate-card {
+    background: #111827;
+    border: 1px solid #1E2A45;
+    border-radius: 16px;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  /* Top accent line */
+  .certificates-page .certificate-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #3B82F6, #6366F1);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  /* Glow background on hover */
+  .certificates-page .certificate-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(59,130,246,0.05) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .certificates-page .certificate-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(59, 130, 246, 0.45);
+    box-shadow:
+      0 20px 60px rgba(0, 0, 0, 0.5),
+      0 0 0 1px rgba(59, 130, 246, 0.15),
+      0 0 40px rgba(59, 130, 246, 0.07);
+  }
+
+  .certificates-page .certificate-card:hover::before,
+  .certificates-page .certificate-card:hover::after {
+    opacity: 1;
+  }
+
+  /* ── Badge (replaces emoji) ── */
+  .certificates-page .certificate-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+  }
+
+  .certificates-page .certificate-badge svg {
+    width: 24px;
+    height: 24px;
+    color: #3B82F6;
+  }
+
+  /* ── Card Title ── */
+  .certificates-page .certificate-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: #F0F4FF;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── Meta row: issuer + date ── */
+  .certificates-page .cert-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .certificates-page .cert-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .certificates-page .cert-meta-item svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+
+  .certificates-page .cert-meta-item.issuer {
+    color: #60A5FA;
+  }
+
+  .certificates-page .cert-meta-item.date {
+    color: #8A9BC0;
+  }
+
+  /* ── Description ── */
+  .certificates-page .certificate-card .description {
+    font-size: 14px;
+    font-weight: 300;
+    color: #8A9BC0;
+    line-height: 1.65;
+    margin-bottom: 24px;
+    flex: 1;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── View Button ── */
+  .certificates-page .certificate-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 9px 20px;
+    border-radius: 8px;
+    border: 1.5px solid #1E2A45;
+    color: #8A9BC0;
+    background: transparent;
+    transition: all 0.25s ease;
+    align-self: flex-start;
+    position: relative;
+    z-index: 1;
+  }
+
+  .certificates-page .certificate-btn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+  }
+
+  .certificates-page .certificate-btn:hover {
+    border-color: #3B82F6;
+    color: #3B82F6;
+    background: rgba(59, 130, 246, 0.08);
+    box-shadow: 0 0 18px rgba(59, 130, 246, 0.2);
+  }
+
+  .certificates-page .certificate-btn:hover svg {
+    transform: translateX(3px) translateY(-3px);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .certificates-page {
+      padding: 60px 0 80px;
+    }
+    .certificates-page .certificate-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .certificates-page .section-title h1 {
+      font-size: 30px;
+    }
+    .certificates-page .section-title {
+      margin-bottom: 44px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .certificates-page .certificate-card,
+    .certificates-page .certificate-btn,
+    .certificates-page .certificate-btn svg,
+    .certificates-page .certificate-card::before,
+    .certificates-page .certificate-card::after {
+      transition: none;
+    }
+  }
+</style>
+
+<section class="certificates-page">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="section-title">
+      <span class="eyebrow">Achievements</span>
+      <h1>My <span>Certificates</span></h1>
+      <p>Professional certifications, achievements and learning journey.</p>
+    </div>
+
+    <!-- Grid -->
+    <div class="certificate-grid">
+
+      <!-- Certificate 1 -->
+      <div class="certificate-card">
+        <div class="certificate-badge">
+          <!-- Award / Trophy icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.25 9.71 2 12 2c2.291 0 4.545.25 6.75.721v1.515m0 0a48.667 48.667 0 01-2.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.026 6.026 0 01-2.486 0M18.75 4.236v.264c0 2.108-.966 3.99-2.48 5.228"/>
+          </svg>
+        </div>
+        <h3>PHP Web Development</h3>
+        <div class="cert-meta">
+          <span class="cert-meta-item issuer">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+            Udemy
+          </span>
+          <span class="cert-meta-item date">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 9v7.5"/></svg>
+            January 2026
+          </span>
+        </div>
+        <p class="description">Learned PHP, MySQL, Authentication, CRUD Operations and complete web application development from scratch.</p>
+        <a href="#" target="_blank" class="certificate-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+          View Certificate
+        </a>
+      </div>
+
+      <!-- Certificate 2 -->
+      <div class="certificate-card">
+        <div class="certificate-badge">
+          <!-- Code icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/>
+          </svg>
+        </div>
+        <h3>Java Programming</h3>
+        <div class="cert-meta">
+          <span class="cert-meta-item issuer">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+            Great Learning
+          </span>
+          <span class="cert-meta-item date">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 9v7.5"/></svg>
+            February 2026
+          </span>
+        </div>
+        <p class="description">Object Oriented Programming, Collections Framework and core Java concepts for building robust applications.</p>
+        <a href="#" target="_blank" class="certificate-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+          View Certificate
+        </a>
+      </div>
+
+      <!-- Certificate 3 -->
+      <div class="certificate-card">
+        <div class="certificate-badge">
+          <!-- Database icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 5.625c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"/>
+          </svg>
+        </div>
+        <h3>Database Management System</h3>
+        <div class="cert-meta">
+          <span class="cert-meta-item issuer">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+            Coursera
+          </span>
+          <span class="cert-meta-item date">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 9v7.5"/></svg>
+            March 2026
+          </span>
+        </div>
+        <p class="description">SQL Queries, Database Design, Normalization and MySQL Administration for scalable data management.</p>
+        <a href="#" target="_blank" class="certificate-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+          View Certificate
+        </a>
+      </div>
+
+      <!-- Certificate 4 -->
+      <div class="certificate-card">
+        <div class="certificate-badge">
+          <!-- Layout / Frontend icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/>
+          </svg>
+        </div>
+        <h3>Frontend Development</h3>
+        <div class="cert-meta">
+          <span class="cert-meta-item issuer">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+            Infosys Springboard
+          </span>
+          <span class="cert-meta-item date">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 9v7.5"/></svg>
+            April 2026
+          </span>
+        </div>
+        <p class="description">HTML, CSS, JavaScript, Responsive Design and modern UI development techniques for real-world interfaces.</p>
+        <a href="#" target="_blank" class="certificate-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+          View Certificate
+        </a>
+      </div>
+
+      <!-- Certificate 5 -->
+      <div class="certificate-card">
+        <div class="certificate-badge">
+          <!-- Network / Globe icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/>
+          </svg>
+        </div>
+        <h3>Computer Networks</h3>
+        <div class="cert-meta">
+          <span class="cert-meta-item issuer">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+            NPTEL
+          </span>
+          <span class="cert-meta-item date">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 9v7.5"/></svg>
+            May 2026
+          </span>
+        </div>
+        <p class="description">OSI Model, TCP/IP, Routing, Switching and core networking concepts for understanding modern infrastructure.</p>
+        <a href="#" target="_blank" class="certificate-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+          View Certificate
+        </a>
+      </div>
+
+      <!-- Certificate 6 -->
+      <div class="certificate-card">
+        <div class="certificate-badge">
+          <!-- Stack / Full Stack icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3"/>
+          </svg>
+        </div>
+        <h3>Full Stack Development</h3>
+        <div class="cert-meta">
+          <span class="cert-meta-item issuer">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+            Skill India
+          </span>
+          <span class="cert-meta-item date">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 9v7.5"/></svg>
+            June 2026
+          </span>
+        </div>
+        <p class="description">Frontend and Backend Development, Database Integration and Deployment — end-to-end web application skills.</p>
+        <a href="#" target="_blank" class="certificate-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+          View Certificate
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- Top Wave Divider -->
+        <div class="footer-wave">
+            <svg viewBox="0 0 1200 80" preserveAspectRatio="none">
+                <path d="M0,40 C300,80 900,0 1200,40 L1200,0 L0,0 Z" fill="#0f172a"/>
+            </svg>
+        </div>
+
+        <div class="footer-grid">
+
+            <!-- About -->
+            <div class="footer-box footer-about">
+
+                <h2 class="footer-logo">
+                    Atharvraj<span></span>
+                </h2>
+
+                <p>
+                    Passionate BCA Student &amp; Full Stack Developer
+                    building modern, responsive and user-friendly
+                    web applications with clean code.
+                </p>
+
+                <div class="footer-badge">
+                    <span class="badge-dot"></span>
+                    Available for Freelance Work
+                </div>
+
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-box">
+
+                <h3><span class="heading-accent">//</span> Quick Links</h3>
+
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li>
+                    <li><a href="skills.html"><i class="fas fa-chevron-right"></i> Skills</a></li>
+                    <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Projects</a></li>
+                    <li><a href="certificates.html"><i class="fas fa-chevron-right"></i> Certificates</a></li>
+                    <li><a href="resume.html"><i class="fas fa-chevron-right"></i> Resume</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+
+            </div>
+
+            <!-- Services -->
+            <div class="footer-box">
+
+                <h3><span class="heading-accent">//</span> Services</h3>
+
+                <ul>
+                    <li><i class="fas fa-code"></i> Web Development</li>
+                    <li><i class="fas fa-mobile-alt"></i> Responsive Design</li>
+                    <li><i class="fab fa-php"></i> PHP Development</li>
+                    <li><i class="fas fa-database"></i> Database Design</li>
+                    <li><i class="fas fa-user-circle"></i> Portfolio Websites</li>
+                    <li><i class="fas fa-paint-brush"></i> UI/UX Design</li>
+                </ul>
+
+            </div>
+
+            <!-- Contact + Social -->
+            <div class="footer-box">
+
+                <h3><span class="heading-accent">//</span> Connect With Me</h3>
+
+                <div class="footer-contact-info">
+                    <p><i class="fas fa-envelope"></i> atharavrajsalokhe33@email.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Kolhpur, Maharashtra, India</p>
+                </div>
+
+                <div class="social-links">
+
+                    <a href="https://github.com/atharvraj-salokhe" target="_blank" title="GitHub" class="social-github">
+                        <i class="fab fa-github"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/atharavraj-salokhe-571001411?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" title="LinkedIn" class="social-linkedin">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="https://www.instagram.com/atharvraj_salokhe?igsi=MTQ4c2txOGp0ZzY5NA%3D%3D&utm_source=qr" target="_blank" title="Instagram" class="social-instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+
+                    <a href="#" target="_blank" title="Facebook" class="social-facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" target="_blank" title="Twitter / X" class="social-twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Divider -->
+        <div class="footer-divider"></div>
+
+        <!-- Bottom Bar -->
+        <div class="footer-bottom">
+
+            <p class="footer-copy">
+                &copy; 2026
+                <span>Atharvraj V Salokhe.</span>
+                All Rights Reserved.
+            </p>
+
+            <p class="footer-made">
+                Made with <i class="fas fa-heart heart-icon"></i> using PHP &amp; CSS
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+/* ===========================
+   FOOTER — Atharavraj  Portfolio
+   Full Professional Version
+=========================== */
+
+.footer {
+    background: #020617;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    margin-top: 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background subtle glow */
+.footer::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 300px;
+    background: radial-gradient(ellipse, rgba(56, 189, 248, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Wave SVG at top */
+.footer-wave {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    line-height: 0;
+    overflow: hidden;
+}
+
+.footer-wave svg {
+    width: 100%;
+    height: 60px;
+    display: block;
+}
+
+/* ===========================
+   CONTAINER
+=========================== */
+
+.footer-container {
+    width: 90%;
+    max-width: 1300px;
+    margin: auto;
+    padding: 90px 0 30px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===========================
+   GRID
+=========================== */
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    gap: 50px;
+}
+
+/* ===========================
+   HEADINGS
+=========================== */
+
+.footer-box h3 {
+    color: #ffffff;
+    margin-bottom: 22px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.heading-accent {
+    color: #38bdf8;
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+/* ===========================
+   LOGO
+=========================== */
+
+.footer-logo {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    letter-spacing: -0.5px;
+}
+
+.footer-logo span {
+    color: #38bdf8;
+}
+
+/* ===========================
+   ABOUT TEXT
+=========================== */
+
+.footer-about p {
+    color: #94a3b8;
+    line-height: 1.85;
+    font-size: 14.5px;
+    margin-bottom: 18px;
+}
+
+/* ===========================
+   AVAILABILITY BADGE
+=========================== */
+
+.footer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    color: #38bdf8;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 30px;
+}
+
+.badge-dot {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    animation: pulse-dot 1.8s infinite;
+    flex-shrink: 0;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.5; transform: scale(1.3); }
+}
+
+/* ===========================
+   LISTS (Links + Services)
+=========================== */
+
+.footer-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-box ul li {
+    margin-bottom: 13px;
+    color: #94a3b8;
+    font-size: 14.5px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    transition: color 0.25s;
+}
+
+.footer-box ul li i {
+    color: #38bdf8;
+    font-size: 12px;
+    width: 14px;
+    flex-shrink: 0;
+}
+
+.footer-box ul li a {
+    text-decoration: none;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    transition: color 0.25s, padding-left 0.25s;
+}
+
+.footer-box ul li a i {
+    font-size: 11px;
+    color: #38bdf8;
+    transition: transform 0.25s;
+}
+
+.footer-box ul li a:hover {
+    color: #38bdf8;
+    padding-left: 4px;
+}
+
+.footer-box ul li a:hover i {
+    transform: translateX(3px);
+}
+
+/* ===========================
+   CONTACT INFO
+=========================== */
+
+.footer-contact-info {
+    margin-bottom: 22px;
+}
+
+.footer-contact-info p {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-contact-info p i {
+    color: #38bdf8;
+    font-size: 13px;
+    width: 16px;
+}
+
+/* ===========================
+   SOCIAL ICONS
+=========================== */
+
+.social-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.social-links a {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    text-decoration: none;
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: #94a3b8;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.social-links a::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #38bdf8;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 0;
+}
+
+.social-links a i {
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s;
+}
+
+.social-links a:hover::before {
+    opacity: 1;
+}
+
+.social-links a:hover {
+    transform: translateY(-4px);
+    border-color: #38bdf8;
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
+}
+
+.social-links a:hover i {
+    color: #020617;
+}
+
+/* Individual brand colors on hover (subtle) */
+.social-github:hover::before  { background: #ffffff !important; }
+.social-linkedin:hover::before { background: #0a66c2 !important; }
+.social-instagram:hover::before { background: linear-gradient(135deg,#f58529,#dd2a7b,#8134af) !important; }
+.social-facebook:hover::before { background: #1877f2 !important; }
+.social-twitter:hover::before  { background: #1da1f2 !important; }
+
+.social-github:hover i,
+.social-linkedin:hover i,
+.social-instagram:hover i,
+.social-facebook:hover i,
+.social-twitter:hover i {
+    color: #ffffff !important;
+}
+
+/* ===========================
+   DIVIDER
+=========================== */
+
+.footer-divider {
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(56, 189, 248, 0.2),
+        rgba(255, 255, 255, 0.06),
+        transparent
+    );
+    margin: 50px 0 0;
+}
+
+/* ===========================
+   BOTTOM BAR
+=========================== */
+
+.footer-bottom {
+    padding-top: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.footer-copy {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.footer-copy span {
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.footer-made {
+    color: #64748b;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.heart-icon {
+    color: #ef4444;
+    animation: heartbeat 1.4s infinite;
+    font-size: 13px;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14%       { transform: scale(1.3); }
+    28%       { transform: scale(1); }
+    42%       { transform: scale(1.2); }
+    70%       { transform: scale(1); }
+}
+
+/* ===========================
+   RESPONSIVE — Tablet
+=========================== */
+
+@media (max-width: 1024px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+}
+
+/* ===========================
+   RESPONSIVE — Mobile
+=========================== */
+
+@media (max-width: 768px) {
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        text-align: center;
+    }
+
+    .footer-logo {
+        font-size: 26px;
+    }
+
+    .footer-box h3 {
+        justify-content: center;
+    }
+
+    .footer-box ul li,
+    .footer-box ul li a {
+        justify-content: center;
+    }
+
+    .footer-contact-info p {
+        justify-content: center;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+
+    .footer-badge {
+        margin: 0 auto;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-wave svg {
+        height: 40px;
+    }
+
+}
+
+@media (max-width: 480px) {
+    .footer-container {
+        padding: 70px 0 20px;
+    }
+
+    .footer-grid {
+        gap: 28px;
+    }
+}
+
+</style>-e 
+</body>
+</html>
